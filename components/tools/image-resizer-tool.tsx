@@ -131,8 +131,8 @@ export function ImageResizerTool() {
                     className={cn(
                       "rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50",
                       width === preset
-                        ? "border-accent bg-accent-soft text-accent"
-                        : "border-gray-300 bg-white text-gray-600 hover:border-gray-400 hover:text-gray-900"
+                        ? "border-violet-400/40 bg-violet-500/15 text-white"
+                        : "border-white/10 bg-white/[0.04] text-white/60 hover:border-white/25 hover:text-white"
                     )}
                   >
                     {preset}w
@@ -150,7 +150,7 @@ export function ImageResizerTool() {
                   disabled={api.isProcessing}
                   aria-label="Width in pixels"
                   onChange={(event) => changeWidth(event.target.value.replace(/[^0-9]/g, ""))}
-                  className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm transition-colors focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none disabled:opacity-50"
+                  className="w-full rounded-xl border border-white/10 bg-[#0b0718] px-3 py-2.5 text-sm text-white shadow-sm transition-colors focus:border-violet-400/60 focus:ring-2 focus:ring-violet-500/20 focus:outline-none disabled:opacity-50"
                 />
               </Field>
               <Field label="Height">
@@ -161,12 +161,12 @@ export function ImageResizerTool() {
                   disabled={api.isProcessing}
                   aria-label="Height in pixels"
                   onChange={(event) => changeHeight(event.target.value.replace(/[^0-9]/g, ""))}
-                  className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm transition-colors focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none disabled:opacity-50"
+                  className="w-full rounded-xl border border-white/10 bg-[#0b0718] px-3 py-2.5 text-sm text-white shadow-sm transition-colors focus:border-violet-400/60 focus:ring-2 focus:ring-violet-500/20 focus:outline-none disabled:opacity-50"
                 />
               </Field>
             </div>
 
-            <p className="text-xs text-gray-500">
+            <p className="text-[11px] leading-relaxed text-faint">
               Maximum output: {MAX_CANVAS_DIMENSION} px per side and{" "}
               {formatPixels(MAX_CANVAS_PIXELS)} total.
             </p>
@@ -174,7 +174,7 @@ export function ImageResizerTool() {
             {isValid && !withinLimits ? (
               <p
                 role="alert"
-                className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-800"
+                className="rounded-xl border border-amber-400/25 bg-amber-400/10 px-3 py-2 text-sm text-amber-200"
               >
                 This size is too large for the browser. Please choose smaller
                 dimensions.
@@ -186,12 +186,12 @@ export function ImageResizerTool() {
               disabled={api.isProcessing}
               aria-pressed={lockRatio}
               onClick={() => setLockRatio((locked) => !locked)}
-              className="inline-flex items-center gap-2 text-sm font-medium text-gray-700 transition-colors hover:text-accent disabled:opacity-50"
+              className="inline-flex items-center gap-2 text-sm font-medium text-white/70 transition-colors hover:text-white disabled:opacity-50"
             >
               {lockRatio ? (
-                <Link2 className="size-4 text-accent" aria-hidden="true" />
+                <Link2 className="size-4 text-violet-300" aria-hidden="true" />
               ) : (
-                <Link2Off className="size-4 text-gray-400" aria-hidden="true" />
+                <Link2Off className="size-4 text-white/35" aria-hidden="true" />
               )}
               {lockRatio ? "Aspect ratio locked" : "Aspect ratio unlocked"}
             </button>
@@ -202,7 +202,7 @@ export function ImageResizerTool() {
                 disabled={api.isProcessing}
                 aria-label="Output format"
                 onChange={(event) => setFormat(event.target.value as OutputFormat)}
-                className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm transition-colors focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none disabled:opacity-50"
+                className="w-full rounded-xl border border-white/10 bg-[#0b0718] px-3 py-2.5 text-sm text-white shadow-sm transition-colors focus:border-violet-400/60 focus:ring-2 focus:ring-violet-500/20 focus:outline-none disabled:opacity-50"
               >
                 <option value="same">Keep {labelForMime(image.file.type)}</option>
                 <option value="image/jpeg">JPG</option>
@@ -221,21 +221,25 @@ export function ImageResizerTool() {
                   disabled={api.isProcessing}
                   aria-label={`Quality: ${quality}%`}
                   onChange={(event) => setQuality(Number(event.target.value))}
-                  className="h-2 w-full cursor-pointer appearance-none rounded-full bg-gray-200 accent-[var(--color-accent)] disabled:opacity-50"
+                  className="w-full disabled:opacity-50"
                 />
               </Field>
             ) : null}
 
-            <p className="rounded-lg bg-gray-50 px-3 py-2 text-sm text-gray-600">
+            <p className="rounded-xl border border-white/[0.08] bg-white/[0.03] px-3 py-2.5 text-sm text-muted">
               Original: {image.width} × {image.height} px → New:{" "}
-              <strong className="text-gray-900">{isValid ? `${width} × ${height} px` : "—"}</strong>
+              <strong className="text-white">{isValid ? `${width} × ${height} px` : "—"}</strong>
             </p>
 
             <button
               type="button"
               onClick={() => resize(api)}
               disabled={api.isProcessing || !withinLimits}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-accent-strong disabled:cursor-not-allowed disabled:opacity-50"
+              style={{
+                backgroundImage:
+                  "linear-gradient(135deg, var(--tool-from, #7C5CFF), var(--tool-to, #A855F7))",
+              }}
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white shadow-[0_14px_34px_-14px_rgba(124,92,255,0.9)] transition-all duration-200 hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50"
             >
               <Maximize2 className="size-4" aria-hidden="true" />
               Resize image

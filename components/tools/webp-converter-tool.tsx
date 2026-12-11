@@ -45,19 +45,19 @@ export function WebpConverterTool() {
       const reduction = Math.round(((image.file.size - blob.size) / image.file.size) * 100);
       const meta = (
         <>
-          {formatBytes(image.file.size)} → <strong className="text-gray-900">{formatBytes(blob.size)}</strong>
+          {formatBytes(image.file.size)} → <strong className="text-white">{formatBytes(blob.size)}</strong>
           {" · "}
           {reduction > 0 ? (
-            <span className="font-medium text-green-700">{reduction}% smaller</span>
+            <span className="font-medium text-emerald-300">{reduction}% smaller</span>
           ) : reduction < 0 ? (
-            <span className="font-medium text-amber-700">
+            <span className="font-medium text-amber-300">
               {Math.abs(reduction)}% larger — try a lower quality
             </span>
           ) : (
             "same size"
           )}
           {fitted.limited ? (
-            <span className="block text-gray-500">
+            <span className="block text-faint">
               Scaled down to {canvas.width} × {canvas.height} px to stay
               within browser canvas limits.
             </span>
@@ -80,7 +80,7 @@ export function WebpConverterTool() {
     <ToolWorkspace accept={ACCEPT} formatsLabel="JPG, PNG">
       {(api) => (
         <>
-          <p className="rounded-lg bg-gray-50 px-3 py-2 text-sm text-gray-600">
+          <p className="rounded-xl border border-white/[0.08] bg-white/[0.03] px-3.5 py-2.5 text-sm leading-relaxed text-muted">
             Convert a JPG or PNG into the modern WebP format for a smaller
             file with similar visual quality.
           </p>

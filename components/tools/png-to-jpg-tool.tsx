@@ -66,7 +66,7 @@ export function PngToJpgTool() {
     <ToolWorkspace accept={ACCEPT} formatsLabel="PNG">
       {(api) => (
         <>
-          <p className="rounded-lg bg-gray-50 px-3 py-2 text-sm text-gray-600">
+          <p className="rounded-xl border border-white/[0.08] bg-white/[0.03] px-3.5 py-2.5 text-sm leading-relaxed text-muted">
             Convert your PNG into a compact JPG. JPG has no transparency, so
             transparent areas are filled with the colour below.
           </p>

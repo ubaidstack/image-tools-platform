@@ -9,14 +9,15 @@ type LogoMarkProps = {
 };
 
 /**
- * FixShrink brand mark: an image frame being squeezed by two inward arrows.
+ * FixShrink brand mark: a gradient tile holding a sharp geometric “F”,
+ * finished with a soft highlight and a tiny compression spark.
  *
- * Pure vector, no text, transparent background. Drawn on a 64-unit grid with
- * bold geometry so it stays readable at favicon sizes.
+ * Pure vector, no text, transparent background. Drawn on a 64-unit grid
+ * with bold geometry so it stays legible at favicon sizes.
  */
 export function LogoMark({ className, idPrefix = "fixshrink" }: LogoMarkProps) {
-  const frameId = `${idPrefix}-logo-frame`;
-  const fillId = `${idPrefix}-logo-fill`;
+  const tileId = `${idPrefix}-logo-tile`;
+  const sheenId = `${idPrefix}-logo-sheen`;
 
   return (
     <svg
@@ -28,53 +29,61 @@ export function LogoMark({ className, idPrefix = "fixshrink" }: LogoMarkProps) {
     >
       <defs>
         <linearGradient
-          id={frameId}
-          x1="13"
-          y1="10"
-          x2="51"
-          y2="54"
+          id={tileId}
+          x1="8"
+          y1="6"
+          x2="58"
+          y2="60"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stopColor="#22D3EE" />
-          <stop offset=".5" stopColor="#3B82F6" />
-          <stop offset="1" stopColor="#5267F5" />
+          <stop stopColor="#C084FC" />
+          <stop offset=".42" stopColor="#7C5CFF" />
+          <stop offset="1" stopColor="#3B82F6" />
         </linearGradient>
         <linearGradient
-          id={fillId}
-          x1="18"
-          y1="44"
-          x2="46"
-          y2="24"
+          id={sheenId}
+          x1="12"
+          y1="8"
+          x2="44"
+          y2="44"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stopColor="#22D3EE" />
-          <stop offset="1" stopColor="#3B82F6" />
+          <stop stopColor="#FFFFFF" stopOpacity=".38" />
+          <stop offset="1" stopColor="#FFFFFF" stopOpacity="0" />
         </linearGradient>
       </defs>
 
-      {/* Image frame */}
+      {/* Rounded gradient tile */}
+      <rect x="4" y="4" width="56" height="56" rx="17" fill={`url(#${tileId})`} />
       <rect
-        x="15"
-        y="12"
-        width="34"
-        height="40"
-        rx="10.5"
-        stroke={`url(#${frameId})`}
-        strokeWidth="5.5"
+        x="4.75"
+        y="4.75"
+        width="54.5"
+        height="54.5"
+        rx="16.25"
+        stroke="#FFFFFF"
+        strokeOpacity=".26"
+        strokeWidth="1.5"
       />
 
-      {/* Photo motif: sun and mountains */}
-      <circle cx="25.5" cy="24.5" r="2.9" fill={`url(#${fillId})`} />
+      {/* Soft light catching the top-left corner */}
       <path
-        d="M21.5 43.5 28 34.5l5 6 3.5-4.5 6 7.5z"
-        fill={`url(#${fillId})`}
+        d="M21 4.75h22A16.25 16.25 0 0 1 59.25 21v6.5C48 22 34 14 15.5 12.5A16.2 16.2 0 0 1 21 4.75Z"
+        fill={`url(#${sheenId})`}
       />
 
-      {/* Compression arrows squeezing the frame */}
-      <path d="M3 27.5h5.5v-4.5L16 32l-7.5 9v-4.5H3z" fill={`url(#${fillId})`} />
+      {/* Geometric F */}
       <path
-        d="M61 27.5h-5.5v-4.5L48 32l7.5 9v-4.5H61z"
-        fill={`url(#${fillId})`}
+        d="M23 17h20v8H32v7h10v8H32v13h-9V17Z"
+        fill="#FFFFFF"
+        fillOpacity=".97"
+      />
+
+      {/* Compression spark in the corner */}
+      <path
+        d="M48 45.5 51.5 49 48 52.5 44.5 49 48 45.5Z"
+        fill="#FFFFFF"
+        fillOpacity=".55"
       />
     </svg>
   );

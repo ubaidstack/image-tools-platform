@@ -46,19 +46,19 @@ export function ImageCompressorTool() {
       const reduction = Math.round(((image.file.size - blob.size) / image.file.size) * 100);
       const meta = (
         <>
-          {formatBytes(image.file.size)} → <strong className="text-gray-900">{formatBytes(blob.size)}</strong>
+          {formatBytes(image.file.size)} → <strong className="text-white">{formatBytes(blob.size)}</strong>
           {" · "}
           {reduction > 0 ? (
-            <span className="font-medium text-green-700">{reduction}% smaller</span>
+            <span className="font-medium text-emerald-300">{reduction}% smaller</span>
           ) : reduction < 0 ? (
-            <span className="font-medium text-amber-700">
+            <span className="font-medium text-amber-300">
               {Math.abs(reduction)}% larger — this image was already well optimised
             </span>
           ) : (
             "same size"
           )}
           {fitted.limited ? (
-            <span className="block text-gray-500">
+            <span className="block text-faint">
               Scaled down to {canvas.width} × {canvas.height} px to stay
               within browser canvas limits.
             </span>

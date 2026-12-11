@@ -6,59 +6,254 @@
 }
 
 /*
-  Brand palette. Every colour is defined once here so the whole site can be
-  re-themed (or rebranded) from a single place.
+  FixShrink visual system.
+  Deep-space navy surfaces, electric violet accents and soft glass layers.
+  Every colour lives here so the whole product can be re-themed centrally.
 */
 @theme {
   /* Surfaces and text */
-  --color-surface: #f7f8fc;
-  --color-ink: #171a2b;
-  --color-navy: #0b1020;
+  --color-surface: #05030e;
+  --color-surface-2: #080512;
+  --color-panel: #0b0718;
+  --color-navy: #05030e;
+  --color-ink: #f5f2ff;
+  --color-muted: #a8a1c4;
+  --color-faint: #736c90;
 
   /* Brand */
-  --color-accent: #5267f5;
-  --color-accent-strong: #4255e8;
-  --color-accent-soft: #eef1ff;
-  --color-violet: #8b5cf6;
+  --color-accent: #7c5cff;
+  --color-accent-strong: #6a45f5;
+  --color-accent-soft: #17102f;
+  --color-violet: #a855f7;
   --color-cyan: #22d3ee;
 }
 
-/* Soft floating motion for decorative upload marks. */
+/* ------------------------------------------------------------------ */
+/* Motion                                                              */
+/* ------------------------------------------------------------------ */
+
 @keyframes float-soft {
   0%,
   100% {
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translateY(-6px);
+    transform: translate3d(0, -14px, 0);
   }
 }
 
-@utility animate-float-soft {
-  animation: float-soft 3.5s ease-in-out infinite;
+@keyframes float-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-6deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(-3deg);
+  }
 }
 
-/* Faint grid used behind the hero. */
-@utility bg-hero-grid {
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-float-soft {
+  animation: float-soft 6s ease-in-out infinite;
+}
+
+.animate-float-drift {
+  animation: float-drift 8s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float-soft 10s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 6s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 28s linear infinite;
+}
+
+/* ------------------------------------------------------------------ */
+/* Surfaces and decorative backgrounds                                 */
+/* ------------------------------------------------------------------ */
+
+.glass-panel {
+  border: 1px solid rgb(255 255 255 / 0.08);
+  background:
+    linear-gradient(160deg, rgb(255 255 255 / 0.055), rgb(255 255 255 / 0.015));
+  box-shadow:
+    inset 0 1px 0 0 rgb(255 255 255 / 0.06),
+    0 40px 90px -50px rgb(0 0 0 / 0.9);
+  backdrop-filter: blur(22px);
+}
+
+.glass-card {
+  border: 1px solid rgb(255 255 255 / 0.08);
+  background: linear-gradient(
+    155deg,
+    rgb(255 255 255 / 0.045),
+    rgb(255 255 255 / 0.015)
+  );
+  backdrop-filter: blur(14px);
+}
+
+.text-gradient {
+  background-image: linear-gradient(
+    105deg,
+    #e9d5ff 0%,
+    #a78bfa 32%,
+    #7c5cff 62%,
+    #60a5fa 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-hero-grid {
   background-image:
-    linear-gradient(to right, rgb(23 26 43 / 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(23 26 43 / 0.04) 1px, transparent 1px);
-  background-size: 56px 56px;
+    linear-gradient(to right, rgb(255 255 255 / 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
 }
 
-html {
-  scroll-behavior: smooth;
+.bg-dot-grid {
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    rgb(255 255 255 / 0.07) 1px,
+    transparent 0
+  );
+  background-size: 22px 22px;
 }
 
-body {
-  text-rendering: optimizeLegibility;
-  background-color: var(--color-surface);
-  color: var(--color-ink);
+/* Fine top hairline used under the navigation. */
+.hairline-top {
+  box-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.07);
 }
 
-::selection {
-  background-color: color-mix(in oklab, var(--color-accent) 22%, transparent);
-  color: var(--color-ink);
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    min-height: 100%;
+    text-rendering: optimizeLegibility;
+    background-color: var(--color-surface);
+    background-image:
+      radial-gradient(
+        1100px 620px at 82% -12%,
+        rgb(124 92 255 / 0.17),
+        transparent 62%
+      ),
+      radial-gradient(
+        900px 520px at -10% 2%,
+        rgb(59 130 246 / 0.1),
+        transparent 60%
+      );
+    background-attachment: fixed;
+    color: var(--color-ink);
+  }
+
+  ::selection {
+    background-color: rgb(124 92 255 / 0.38);
+    color: #ffffff;
+  }
+
+  :where(a, button, input, select, textarea, summary):focus-visible {
+    outline: 2px solid rgb(167 139 250 / 0.9);
+    outline-offset: 2px;
+  }
+
+  /* Premium range sliders used by every tool. */
+  input[type="range"] {
+    appearance: none;
+    -webkit-appearance: none;
+    height: 6px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.12);
+    cursor: pointer;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    height: 18px;
+    width: 18px;
+    border-radius: 999px;
+    border: 2px solid #0b0718;
+    background-image: linear-gradient(135deg, #c4b5fd, #7c5cff 55%, #60a5fa);
+    box-shadow:
+      0 0 0 4px rgb(124 92 255 / 0.2),
+      0 4px 14px rgb(124 92 255 / 0.55);
+    transition: transform 150ms ease;
+  }
+
+  input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.08);
+  }
+
+  input[type="range"]::-moz-range-thumb {
+    height: 16px;
+    width: 16px;
+    border-radius: 999px;
+    border: 2px solid #0b0718;
+    background-image: linear-gradient(135deg, #c4b5fd, #7c5cff 55%, #60a5fa);
+    box-shadow:
+      0 0 0 4px rgb(124 92 255 / 0.2),
+      0 4px 14px rgb(124 92 255 / 0.55);
+  }
+
+  input[type="range"]:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+
+  /* Dark scrollbar that matches the product surfaces. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(124 92 255 / 0.35) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: rgb(124 92 255 / 0.3);
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -66,7 +261,11 @@ body {
     scroll-behavior: auto;
   }
 
-  .animate-float-soft {
+  .animate-float-soft,
+  .animate-float-drift,
+  .animate-float-slow,
+  .animate-pulse-glow,
+  .animate-spin-slow {
     animation: none;
   }
 }

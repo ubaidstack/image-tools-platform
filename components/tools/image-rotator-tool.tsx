@@ -156,7 +156,7 @@ function RotatorControls({ api }: { api: WorkspaceApi }) {
 
   return (
     <>
-      <p className="rounded-lg bg-gray-50 px-3 py-2 text-sm text-gray-600">
+      <p className="rounded-xl border border-white/[0.08] bg-white/[0.03] px-3.5 py-2.5 text-sm leading-relaxed text-muted">
         The preview updates as you rotate and flip. Rotations apply
         clockwise.
       </p>
@@ -171,7 +171,7 @@ function RotatorControls({ api }: { api: WorkspaceApi }) {
                 rotate: (((transform.rotate + degrees) % 360) as Transform["rotate"]),
               })
             }
-            className="inline-flex items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm font-medium text-gray-700 shadow-sm transition-colors hover:border-accent/40 hover:text-accent disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 text-sm font-medium text-white/70 shadow-sm transition-colors hover:border-white/25 hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
           >
             <RotateCw
               className={cn("size-4", degrees === 180 && "-scale-x-100")}
@@ -188,10 +188,10 @@ function RotatorControls({ api }: { api: WorkspaceApi }) {
           aria-pressed={transform.flipX}
           onClick={() => updateTransform({ flipX: !transform.flipX })}
           className={cn(
-            "inline-flex items-center justify-center gap-2 rounded-lg border px-3 py-2.5 text-sm font-medium shadow-sm transition-colors disabled:cursor-not-allowed disabled:opacity-50",
+            "inline-flex items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-sm font-medium shadow-sm transition-colors disabled:cursor-not-allowed disabled:opacity-50",
             transform.flipX
-              ? "border-accent bg-accent-soft text-accent"
-              : "border-gray-300 bg-white text-gray-700 hover:border-accent/40 hover:text-accent"
+              ? "border-violet-400/40 bg-violet-500/15 text-white"
+              : "border-white/10 bg-white/[0.04] text-white/70 hover:border-white/25 hover:text-white"
           )}
         >
           <FlipHorizontal className="size-4" aria-hidden="true" />
@@ -203,10 +203,10 @@ function RotatorControls({ api }: { api: WorkspaceApi }) {
           aria-pressed={transform.flipY}
           onClick={() => updateTransform({ flipY: !transform.flipY })}
           className={cn(
-            "inline-flex items-center justify-center gap-2 rounded-lg border px-3 py-2.5 text-sm font-medium shadow-sm transition-colors disabled:cursor-not-allowed disabled:opacity-50",
+            "inline-flex items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-sm font-medium shadow-sm transition-colors disabled:cursor-not-allowed disabled:opacity-50",
             transform.flipY
-              ? "border-accent bg-accent-soft text-accent"
-              : "border-gray-300 bg-white text-gray-700 hover:border-accent/40 hover:text-accent"
+              ? "border-violet-400/40 bg-violet-500/15 text-white"
+              : "border-white/10 bg-white/[0.04] text-white/70 hover:border-white/25 hover:text-white"
           )}
         >
           <FlipVertical className="size-4" aria-hidden="true" />
@@ -217,7 +217,11 @@ function RotatorControls({ api }: { api: WorkspaceApi }) {
         type="button"
         onClick={apply}
         disabled={api.isProcessing}
-        className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-accent-strong disabled:cursor-not-allowed disabled:opacity-50"
+        style={{
+          backgroundImage:
+            "linear-gradient(135deg, var(--tool-from, #7C5CFF), var(--tool-to, #A855F7))",
+        }}
+        className="inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white shadow-[0_14px_34px_-14px_rgba(124,92,255,0.9)] transition-all duration-200 hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50"
       >
         <RotateCw className="size-4" aria-hidden="true" />
         Apply rotation

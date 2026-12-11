@@ -14,11 +14,13 @@ type FieldProps = {
 export function Field({ label, hint, children }: FieldProps) {
   return (
     <div>
-      <span className="mb-1.5 block text-sm font-medium text-gray-700">
+      <span className="mb-2 block text-xs font-medium text-white/75">
         {label}
       </span>
       {children}
-      {hint ? <p className="mt-1.5 text-xs text-gray-500">{hint}</p> : null}
+      {hint ? (
+        <p className="mt-1.5 text-[11px] leading-relaxed text-faint">{hint}</p>
+      ) : null}
     </div>
   );
 }
@@ -48,9 +50,9 @@ export function QualitySlider({
         disabled={disabled}
         onChange={(event) => onChange(Number(event.target.value))}
         aria-label={`Quality: ${value}%`}
-        className="h-2 w-full cursor-pointer appearance-none rounded-full bg-gray-200 accent-[var(--color-accent)] disabled:cursor-not-allowed disabled:opacity-50"
+        className="w-full disabled:cursor-not-allowed disabled:opacity-50"
       />
-      <span className="w-14 shrink-0 rounded-lg bg-accent-soft px-2 py-1 text-center text-sm font-semibold text-accent tabular-nums">
+      <span className="w-12 shrink-0 rounded-lg border border-white/10 bg-white/[0.05] px-2 py-1 text-center text-xs font-semibold text-white tabular-nums">
         {value}%
       </span>
     </div>
@@ -78,7 +80,7 @@ export function SelectField({
       disabled={disabled}
       aria-label={ariaLabel}
       onChange={(event) => onChange(event.target.value)}
-      className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm transition-colors focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+      className="w-full rounded-xl border border-white/10 bg-[#0b0718] px-3 py-2.5 text-sm text-white shadow-sm transition-colors focus:border-violet-400/60 focus:ring-2 focus:ring-violet-500/20 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
     >
       {options.map((option) => (
         <option key={option.value} value={option.value}>
@@ -125,12 +127,12 @@ export function NumberField({
         aria-label={ariaLabel}
         onChange={handleChange}
         className={cn(
-          "w-full rounded-lg border border-gray-300 bg-white py-2 text-sm text-gray-900 shadow-sm transition-colors focus:border-accent focus:ring-2 focus:ring-accent/20 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50",
-          suffix ? "pr-12" : "px-3"
+          "w-full rounded-xl border border-white/10 bg-[#0b0718] py-2.5 text-sm text-white shadow-sm transition-colors placeholder:text-white/30 focus:border-violet-400/60 focus:ring-2 focus:ring-violet-500/20 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50",
+          suffix ? "pr-12 pl-3" : "px-3"
         )}
       />
       {suffix ? (
-        <span className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-xs font-medium text-gray-400">
+        <span className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-[11px] font-medium text-white/35">
           {suffix}
         </span>
       ) : null}
@@ -159,7 +161,7 @@ export function ColorField({
         disabled={disabled}
         aria-label="Background colour"
         onChange={(event) => onChange(event.target.value)}
-        className="size-9 shrink-0 cursor-pointer rounded-lg border border-gray-300 bg-white p-1 disabled:cursor-not-allowed"
+        className="size-9 shrink-0 cursor-pointer rounded-lg border border-white/15 bg-white/[0.04] p-1 disabled:cursor-not-allowed"
       />
       {presets.map((preset) => (
         <button
@@ -172,8 +174,8 @@ export function ColorField({
           className={cn(
             "size-9 shrink-0 rounded-lg border shadow-sm transition-transform hover:scale-105 disabled:cursor-not-allowed disabled:opacity-50",
             value.toLowerCase() === preset.toLowerCase()
-              ? "border-accent ring-2 ring-accent/30"
-              : "border-gray-300"
+              ? "border-white/70 ring-2 ring-violet-400/50"
+              : "border-white/20"
           )}
           style={{ backgroundColor: preset }}
         />
@@ -200,11 +202,19 @@ export function ActionButton({
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className={cn(
-        "inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-all duration-200 focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto",
+      style={
         variant === "primary"
-          ? "bg-gradient-to-r from-accent to-violet text-white shadow-lg shadow-accent/25 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-accent/30"
-          : "border border-gray-900/10 bg-white text-gray-700 shadow-sm hover:border-accent/40 hover:text-accent"
+          ? {
+              backgroundImage:
+                "linear-gradient(135deg, var(--tool-from, #7C5CFF), var(--tool-to, #A855F7))",
+            }
+          : undefined
+      }
+      className={cn(
+        "inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-all duration-200 focus-visible:ring-2 focus-visible:ring-violet-400/60 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto",
+        variant === "primary"
+          ? "text-white shadow-[0_14px_34px_-14px_rgba(124,92,255,0.9)] hover:-translate-y-0.5 hover:shadow-[0_20px_44px_-16px_rgba(124,92,255,1)]"
+          : "border border-white/10 bg-white/[0.04] text-white/70 shadow-sm hover:border-white/25 hover:text-white"
       )}
     >
       {children}
@@ -229,28 +239,35 @@ export function ToggleGroup({
   disabled = false,
 }: ToggleGroupProps) {
   return (
-    <div
-      role="group"
-      aria-label={ariaLabel}
-      className="flex flex-wrap gap-1.5"
-    >
-      {options.map((option) => (
-        <button
-          key={option.value}
-          type="button"
-          disabled={disabled}
-          aria-pressed={value === option.value}
-          onClick={() => onChange(option.value)}
-          className={cn(
-            "rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50",
-            value === option.value
-              ? "border-accent bg-accent-soft text-accent"
-              : "border-gray-900/10 bg-white text-gray-600 hover:border-accent/40 hover:text-ink"
-          )}
-        >
-          {option.label}
-        </button>
-      ))}
+    <div role="group" aria-label={ariaLabel} className="flex flex-wrap gap-1.5">
+      {options.map((option) => {
+        const selected = value === option.value;
+        return (
+          <button
+            key={option.value}
+            type="button"
+            disabled={disabled}
+            aria-pressed={selected}
+            onClick={() => onChange(option.value)}
+            style={
+              selected
+                ? {
+                    backgroundImage:
+                      "linear-gradient(135deg, var(--tool-from, #7C5CFF), var(--tool-to, #A855F7))",
+                  }
+                : undefined
+            }
+            className={cn(
+              "rounded-lg border px-3 py-1.5 text-xs font-semibold transition-all disabled:cursor-not-allowed disabled:opacity-50",
+              selected
+                ? "border-transparent text-white shadow-[0_10px_24px_-12px_rgba(124,92,255,0.9)]"
+                : "border-white/10 bg-white/[0.04] text-white/60 hover:border-white/25 hover:text-white"
+            )}
+          >
+            {option.label}
+          </button>
+        );
+      })}
     </div>
   );
 }

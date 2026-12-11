@@ -109,7 +109,7 @@ export function ImageCropperTool() {
       accept={ACCEPT}
       formatsLabel="JPG, PNG, WebP"
       renderPreview={(api) => (
-        <div className="relative h-[340px] w-full overflow-hidden rounded-lg bg-gray-900 sm:h-[420px]">
+        <div className="relative h-[340px] w-full overflow-hidden rounded-xl border border-white/10 bg-[#04020b] sm:h-[420px]">
           <Cropper
             image={api.image.url}
             crop={crop}
@@ -138,7 +138,7 @@ export function ImageCropperTool() {
             disabled={api.isProcessing}
           />
           <div>
-            <span className="mb-1.5 block text-sm font-medium text-gray-700">
+            <span className="mb-2 block text-xs font-medium text-white/75">
               Zoom
             </span>
             <input
@@ -150,10 +150,10 @@ export function ImageCropperTool() {
               disabled={api.isProcessing}
               aria-label={`Zoom: ${zoom.toFixed(1)}x`}
               onChange={(event) => setZoom(Number(event.target.value))}
-              className="h-2 w-full cursor-pointer appearance-none rounded-full bg-gray-200 accent-[var(--color-accent)] disabled:opacity-50"
+              className="w-full disabled:opacity-50"
             />
           </div>
-          <p className="rounded-lg bg-gray-50 px-3 py-2 text-sm text-gray-600">
+          <p className="rounded-xl border border-white/[0.08] bg-white/[0.03] px-3.5 py-2.5 text-sm leading-relaxed text-muted">
             Drag the image to choose the crop area. With “Free”, the corners
             of the crop box can be dragged to any shape.
           </p>
@@ -161,7 +161,11 @@ export function ImageCropperTool() {
             type="button"
             onClick={() => applyCrop(api)}
             disabled={api.isProcessing || !croppedAreaPixels}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-accent-strong disabled:cursor-not-allowed disabled:opacity-50"
+            style={{
+              backgroundImage:
+                "linear-gradient(135deg, var(--tool-from, #7C5CFF), var(--tool-to, #A855F7))",
+            }}
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white shadow-[0_14px_34px_-14px_rgba(124,92,255,0.9)] transition-all duration-200 hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50"
           >
             <Crop className="size-4" aria-hidden="true" />
             Apply crop

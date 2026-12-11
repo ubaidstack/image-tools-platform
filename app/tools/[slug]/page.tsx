@@ -1,5 +1,8 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Check, ChevronRight, Lock, Sparkles } from "lucide-react";
 import { Container } from "@/components/container";
 import { ImageCompressorTool } from "@/components/tools/image-compressor-tool";
 import { ImageResizerTool } from "@/components/tools/image-resizer-tool";
@@ -15,6 +18,12 @@ import { getToolBySlug, tools } from "@/config/tools";
 import { toolSeoData } from "@/config/tool-seo";
 import { siteConfig } from "@/config/site";
 import { createPageMetadata } from "@/lib/metadata";
+
+/**
+ * Tool pages resolve `params` before rendering, so their static shell is
+ * intentionally allowed to block during navigation.
+ */
+export const instant = false;
 
 type ToolPageProps = {
   params: Promise<{ slug: string }>;
@@ -70,44 +79,104 @@ export default async function ToolPage({ params }: ToolPageProps) {
   const Icon = tool.icon;
   const schemas = seo ? getToolJsonLd(tool, seo) : null;
 
+  const accentStyle = {
+    "--tool-accent": tool.accent,
+    "--tool-from": tool.gradientFrom,
+    "--tool-to": tool.gradientTo,
+  } as CSSProperties;
+
   return (
-    <Container className="py-12 sm:py-16">
-      {schemas ? (
-        <>
-          <JsonLd data={schemas.webAppSchema} />
-          <JsonLd data={schemas.breadcrumbSchema} />
-          <JsonLd data={schemas.faqSchema} />
-        </>
-      ) : null}
-
-      {/* Tool header */}
-      <div className="relative mx-auto mb-10 max-w-3xl text-center">
+    <div
+      className="relative overflow-hidden"
+      style={accentStyle}
+    >
+      {/* Tool-tinted ambiance */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div className="absolute inset-x-0 top-0 h-[32rem] bg-hero-grid opacity-40 [mask-image:radial-gradient(ellipse_at_top,black,transparent_72%)]" />
         <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-10 left-1/2 h-40 w-[28rem] max-w-full -translate-x-1/2 rounded-full bg-accent/10 blur-3xl"
+          className="absolute -top-24 left-1/2 size-[30rem] -translate-x-1/2 rounded-full opacity-20 blur-[120px]"
+          style={{ backgroundColor: tool.accent }}
         />
-        <span className="relative mx-auto flex size-16 items-center justify-center rounded-2xl bg-gradient-to-br from-accent to-violet text-white shadow-xl shadow-accent/25">
-          <Icon className="size-7" aria-hidden="true" />
-        </span>
-        <h1 className="relative mt-6 text-3xl font-semibold tracking-tight text-ink text-balance sm:text-4xl">
-          {seo ? seo.h1 : tool.name}
-        </h1>
-        <p className="relative mt-3 text-base leading-relaxed text-gray-600 text-pretty">
-          {tool.description}
-        </p>
-        <p className="relative mt-4 inline-flex items-center gap-2 rounded-full border border-accent/15 bg-white px-4 py-1.5 text-xs font-medium text-gray-600 shadow-xs">
-          <span aria-hidden="true" className="size-1.5 rounded-full bg-emerald-500" />
-          Processes locally in your browser — your image never leaves your device
-        </p>
+        <div className="absolute right-0 top-[26rem] size-[22rem] rounded-full bg-violet-600/10 blur-[120px]" />
       </div>
 
-      {/* Shared workspace with tool-specific controls */}
-      <div className="mx-auto max-w-4xl">
-        <ToolComponent />
-      </div>
+      <Container className="relative py-10 sm:py-14">
+        {schemas ? (
+          <>
+            <JsonLd data={schemas.webAppSchema} />
+            <JsonLd data={schemas.breadcrumbSchema} />
+            <JsonLd data={schemas.faqSchema} />
+          </>
+        ) : null}
 
-      {/* Unique Tool SEO Content Section */}
-      {seo ? <ToolSeoSection content={seo} tool={tool} /> : null}
-    </Container>
+        {/* Breadcrumb */}
+        <nav
+          aria-label="Breadcrumb"
+          className="mb-8 flex items-center gap-1.5 text-[11px] font-medium text-faint"
+        >
+          <Link href="/" className="transition-colors hover:text-white">
+            Home
+          </Link>
+          <ChevronRight className="size-3" aria-hidden="true" />
+          <Link href="/all-tools" className="transition-colors hover:text-white">
+            Tools
+          </Link>
+          <ChevronRight className="size-3" aria-hidden="true" />
+          <span aria-current="page" className="text-white/75">
+            {tool.name}
+          </span>
+        </nav>
+
+        {/* Tool header */}
+        <div className="relative mx-auto mb-10 max-w-3xl text-center">
+          <div className="relative mx-auto w-fit">
+            <span
+              aria-hidden="true"
+              className="absolute inset-0 -m-4 rounded-[2rem] opacity-40 blur-2xl"
+              style={{ backgroundColor: tool.accent }}
+            />
+            <span
+              className="relative mx-auto flex size-20 items-center justify-center rounded-[1.6rem] text-white ring-1 ring-white/25"
+              style={{
+                backgroundImage: `linear-gradient(140deg, ${tool.gradientFrom}, ${tool.gradientTo})`,
+                boxShadow: `0 26px 60px -20px ${tool.accent}`,
+              }}
+            >
+              <Icon className="size-8" aria-hidden="true" />
+            </span>
+          </div>
+
+          <h1 className="relative mt-6 text-3xl font-semibold tracking-[-0.035em] text-white text-balance sm:text-4xl lg:text-[2.9rem] lg:leading-[1.08]">
+            {seo ? seo.h1 : tool.name}
+          </h1>
+          <p className="relative mx-auto mt-3 max-w-2xl text-base leading-relaxed text-muted text-pretty">
+            {tool.description}
+          </p>
+
+          <ul className="relative mt-5 flex flex-wrap items-center justify-center gap-2">
+            <li className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/20 bg-emerald-400/[0.08] px-3 py-1.5 text-[11px] font-medium text-emerald-300">
+              <Lock className="size-3.5" aria-hidden="true" />
+              Processes locally in your browser
+            </li>
+            <li className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[11px] font-medium text-white/60">
+              <Check className="size-3.5 text-violet-300" aria-hidden="true" />
+              No signup
+            </li>
+            <li className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[11px] font-medium text-white/60">
+              <Sparkles className="size-3.5 text-violet-300" aria-hidden="true" />
+              Free forever
+            </li>
+          </ul>
+        </div>
+
+        {/* Shared workspace with tool-specific controls */}
+        <div className="mx-auto max-w-5xl">
+          <ToolComponent />
+        </div>
+
+        {/* Unique Tool SEO Content Section */}
+        {seo ? <ToolSeoSection content={seo} tool={tool} /> : null}
+      </Container>
+    </div>
   );
 }

@@ -22,24 +22,35 @@ export function LegalPage({
   children,
 }: LegalPageProps) {
   return (
-    <Container className="py-16 sm:py-20">
-      <SectionHeader
-        as="h1"
-        eyebrow={eyebrow}
-        title={title}
-        description={description}
-      />
-      <div className="mx-auto mt-10 max-w-3xl">
-        <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-relaxed text-amber-900">
-          <strong className="font-semibold">Draft for review.</strong> This
-          document is a first draft prepared for review. It must be checked and
-          approved by qualified legal counsel before publication.
-        </div>
-        <p className="mt-6 text-sm text-gray-500">Last updated: {lastUpdated}</p>
-        <div className="mt-8 space-y-8 text-sm leading-relaxed text-gray-600 [&_a]:font-medium [&_a]:text-accent [&_a]:underline [&_h2]:text-lg [&_h2]:font-semibold [&_h2]:text-gray-900 [&_h3]:text-base [&_h3]:font-semibold [&_h3]:text-gray-900 [&_li]:pl-1 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5">
-          {children}
-        </div>
+    <div className="relative overflow-hidden">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div className="absolute inset-x-0 top-0 h-[26rem] bg-hero-grid opacity-35 [mask-image:radial-gradient(ellipse_at_top,black,transparent_72%)]" />
+        <div className="absolute -top-32 left-1/2 size-[26rem] -translate-x-1/2 rounded-full bg-violet-600/12 blur-[120px]" />
       </div>
-    </Container>
+
+      <Container className="relative py-16 sm:py-20">
+        <SectionHeader
+          as="h1"
+          eyebrow={eyebrow}
+          title={title}
+          description={description}
+        />
+        <div className="mx-auto mt-10 max-w-3xl">
+          <div className="rounded-2xl border border-amber-400/20 bg-amber-400/[0.06] px-4 py-3 text-sm leading-relaxed text-amber-200/90">
+            <strong className="font-semibold text-amber-200">
+              Draft for review.
+            </strong>{" "}
+            This document is a first draft prepared for review. It must be
+            checked and approved by qualified legal counsel before publication.
+          </div>
+          <p className="mt-6 text-sm text-faint">Last updated: {lastUpdated}</p>
+          <div className="mt-6 rounded-3xl border border-white/[0.08] bg-white/[0.025] p-6 sm:p-9">
+            <div className="space-y-8 text-sm leading-relaxed text-muted [&_a]:font-medium [&_a]:text-violet-300 [&_a]:underline [&_a]:underline-offset-2 [&_a]:transition-colors hover:[&_a]:text-violet-200 [&_h2]:text-lg [&_h2]:font-semibold [&_h2]:tracking-tight [&_h2]:text-white [&_h3]:text-base [&_h3]:font-semibold [&_h3]:text-white [&_li]:pl-1 [&_strong]:text-white/85 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5 [&_ul]:marker:text-violet-400">
+              {children}
+            </div>
+          </div>
+        </div>
+      </Container>
+    </div>
   );
 }

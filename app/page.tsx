@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { FaqSection } from "@/components/home/faq-section";
+import { FeaturesSection } from "@/components/home/features-section";
 import { Hero } from "@/components/home/hero";
 import { HowItWorks } from "@/components/home/how-it-works";
 import { PopularTools } from "@/components/home/popular-tools";
@@ -41,6 +42,7 @@ export default function HomePage() {
       <Hero />
       <PopularTools />
       <ToolCategories />
+      <FeaturesSection />
       <HowItWorks />
       <PrivacySection />
       <FaqSection />

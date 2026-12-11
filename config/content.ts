@@ -1,18 +1,18 @@
 export const howItWorksSteps = [
   {
-    title: "Select an image",
+    title: "Upload your image",
     description:
-      "Drag and drop your image into the upload area, or click to browse your files. JPG, PNG and WebP are supported.",
+      "Drag and drop a file into the upload area, or click to browse. JPG, PNG and WebP are supported.",
   },
   {
-    title: "Choose an editing tool",
+    title: "Choose your tool",
     description:
-      "Compress, resize, crop, rotate or convert — pick the tool that fits your task and adjust the settings.",
+      "Compress, resize, crop, rotate or convert — pick the tool that fits and fine-tune the settings.",
   },
   {
-    title: "Download your result",
+    title: "Download the result",
     description:
-      "Get your edited image instantly and download it to your device. No signup, no watermarks.",
+      "Your optimized image is ready in seconds. Download it instantly — no signup, no watermarks.",
   },
 ] as const;
 

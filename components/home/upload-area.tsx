@@ -59,25 +59,39 @@ const moreToolsList = [
     desc: "Scale dimensions & pixels",
     href: "/tools/image-resizer",
     icon: Maximize2,
+    from: "#14B8A6",
+    to: "#22D3EE",
   },
   {
     name: "Image Cropper",
     desc: "Crop to 1:1, 16:9, or freeform",
     href: "/tools/image-cropper",
     icon: Crop,
+    from: "#3B82F6",
+    to: "#6366F1",
   },
   {
     name: "WebP Converter",
     desc: "Convert to modern WebP",
     href: "/tools/webp-converter",
     icon: RefreshCw,
+    from: "#0EA5E9",
+    to: "#6366F1",
   },
   {
     name: "Image to KB",
-    desc: "Compress to exact 100 KB / 50 KB",
+    desc: "Compress to an exact size",
     href: "/tools/image-to-kb",
     icon: Target,
+    from: "#A855F7",
+    to: "#7C3AED",
   },
+];
+
+const quickLinks = [
+  { label: "Resize", href: "/tools/image-resizer" },
+  { label: "Crop", href: "/tools/image-cropper" },
+  { label: "WebP", href: "/tools/webp-converter" },
 ];
 
 /**
@@ -220,45 +234,41 @@ export function UploadArea() {
 
   return (
     <div className="w-full">
-      {/* Top Header: Active Image Compressor + More Tools on the right */}
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-gray-900/5 bg-white px-4 py-3 shadow-sm shadow-gray-900/5">
-        <div className="flex items-center gap-2">
-          <span className="flex size-7 items-center justify-center rounded-lg bg-gradient-to-br from-accent to-violet text-white shadow-sm shadow-accent/30">
+      {/* Active tool bar + quick links */}
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.03] px-4 py-3">
+        <div className="flex min-w-0 items-center gap-3">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-accent to-violet text-white ring-1 ring-white/20 shadow-[0_10px_24px_-10px_rgba(124,92,255,0.9)]">
             <Minimize2 className="size-4" aria-hidden="true" />
           </span>
-          <span className="text-sm font-semibold text-gray-900">
-            Image Compressor
-          </span>
-          <span className="rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-semibold text-accent">
-            Active Tool
-          </span>
+          <div className="min-w-0">
+            <div className="flex items-center gap-2">
+              <span className="truncate text-sm font-semibold text-white">
+                Image Compressor
+              </span>
+              <span className="rounded-full border border-emerald-400/20 bg-emerald-400/10 px-2 py-0.5 text-[9px] font-bold tracking-[0.1em] text-emerald-300 uppercase">
+                Active
+              </span>
+            </div>
+            <p className="mt-0.5 truncate text-[11px] text-faint">
+              Drop once, optimize instantly — 100% in your browser
+            </p>
+          </div>
         </div>
 
-        <div className="flex items-center gap-1 sm:gap-2">
-          <span className="hidden text-xs font-medium text-gray-500 sm:inline">
-            More tools:
-          </span>
-          <Link
-            href="/tools/image-resizer"
-            className="rounded-full px-2.5 py-1 text-xs font-medium text-gray-600 transition-colors hover:bg-accent-soft hover:text-accent"
-          >
-            Resize
-          </Link>
-          <Link
-            href="/tools/image-cropper"
-            className="rounded-full px-2.5 py-1 text-xs font-medium text-gray-600 transition-colors hover:bg-accent-soft hover:text-accent"
-          >
-            Crop
-          </Link>
-          <Link
-            href="/tools/webp-converter"
-            className="rounded-full px-2.5 py-1 text-xs font-medium text-gray-600 transition-colors hover:bg-accent-soft hover:text-accent"
-          >
-            WebP
-          </Link>
+        <div className="flex flex-wrap items-center gap-1">
+          <span className="hidden text-[11px] text-faint sm:inline">More:</span>
+          {quickLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="rounded-full px-2.5 py-1 text-[11px] font-medium text-white/55 transition-colors hover:bg-white/[0.06] hover:text-white"
+            >
+              {link.label}
+            </Link>
+          ))}
           <Link
             href="/all-tools"
-            className="inline-flex items-center gap-1 rounded-full bg-accent-soft px-2.5 py-1 text-xs font-semibold text-accent transition-colors hover:bg-accent hover:text-white"
+            className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[11px] font-semibold text-violet-200 transition-colors hover:bg-white/10 hover:text-white"
           >
             All tools
             <ArrowRight className="size-3" aria-hidden="true" />
@@ -267,14 +277,14 @@ export function UploadArea() {
       </div>
 
       {selectedFile ? (
-        <div className="flex flex-col gap-5">
+        <div className="flex flex-col gap-4">
           {/* File summary bar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-gray-900/5 bg-white px-5 py-4 shadow-sm shadow-gray-900/5">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.03] px-5 py-3.5">
             <div className="min-w-0">
-              <p className="max-w-md truncate text-sm font-semibold text-gray-900">
+              <p className="max-w-md truncate text-sm font-semibold text-white">
                 {selectedFile.file.name}
               </p>
-              <p className="mt-0.5 text-xs text-gray-500">
+              <p className="mt-0.5 text-xs text-faint">
                 {formatBytes(selectedFile.file.size)} · {selectedFile.width} ×{" "}
                 {selectedFile.height} px · {labelForMime(selectedFile.file.type)}
               </p>
@@ -284,7 +294,7 @@ export function UploadArea() {
                 type="button"
                 onClick={openFilePicker}
                 disabled={isProcessing || isLoading}
-                className="inline-flex items-center gap-1.5 rounded-full border border-gray-900/10 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 shadow-xs transition-colors hover:border-accent/40 hover:text-accent disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-white/70 transition-colors hover:border-white/25 hover:text-white disabled:opacity-50"
               >
                 <Upload className="size-3.5" aria-hidden="true" />
                 Change image
@@ -293,7 +303,7 @@ export function UploadArea() {
                 type="button"
                 onClick={clearSelection}
                 disabled={isProcessing || isLoading}
-                className="inline-flex items-center gap-1.5 rounded-full border border-gray-900/10 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 shadow-xs transition-colors hover:border-accent/40 hover:text-accent disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-white/70 transition-colors hover:border-rose-400/40 hover:text-rose-200 disabled:opacity-50"
               >
                 <X className="size-3.5" aria-hidden="true" />
                 Remove
@@ -301,124 +311,126 @@ export function UploadArea() {
             </div>
           </div>
 
-          {/* Main 2-column workspace: Preview on Left, Compressor + More Tools on Right */}
-          <div className="grid gap-5 lg:grid-cols-[1fr_340px]">
-            {/* Left Column: Image Preview / Result */}
-            <div
-              className={cn(
-                "relative flex flex-col items-center justify-center overflow-hidden rounded-3xl border border-gray-900/5 bg-surface p-4",
-                "min-h-[280px] sm:min-h-[360px]"
-              )}
-            >
-              {output ? (
-                <div className="flex flex-col items-center gap-3">
-                  <Image
-                    src={output.url}
-                    alt="Compressed result"
-                    width={output.width}
-                    height={output.height}
-                    unoptimized
-                    className="max-h-[340px] w-auto max-w-full rounded-lg object-contain shadow-sm"
-                  />
-                  <div className="rounded-full border border-emerald-200 bg-emerald-50 px-4 py-1.5 text-center text-xs text-emerald-800">
-                    <span className="font-semibold">
-                      {formatBytes(selectedFile.file.size)} →{" "}
-                      {formatBytes(output.blob.size)}
-                    </span>
-                    {" · "}
-                    {reduction > 0 ? (
-                      <span className="font-bold text-emerald-700">
-                        {reduction}% smaller
+          {/* Workspace: preview + controls */}
+          <div className="grid gap-4 lg:grid-cols-[1fr_330px]">
+            {/* Preview / result */}
+            <div className="relative flex min-h-[280px] flex-col items-center justify-center overflow-hidden rounded-3xl border border-white/[0.08] bg-[#07040f] bg-dot-grid p-4 sm:min-h-[380px] sm:p-5">
+              <div className="relative flex w-full flex-col items-center justify-center">
+                {output ? (
+                  <div className="flex flex-col items-center gap-3">
+                    <Image
+                      src={output.url}
+                      alt="Compressed result"
+                      width={output.width}
+                      height={output.height}
+                      unoptimized
+                      className="max-h-[340px] w-auto max-w-full rounded-xl object-contain shadow-[0_24px_60px_-24px_rgba(0,0,0,0.9)]"
+                    />
+                    <div className="rounded-full border border-emerald-400/25 bg-emerald-400/10 px-4 py-1.5 text-center text-xs text-emerald-200 backdrop-blur">
+                      <span className="font-semibold">
+                        {formatBytes(selectedFile.file.size)} →{" "}
+                        {formatBytes(output.blob.size)}
                       </span>
-                    ) : (
-                      <span>Optimized file</span>
-                    )}
+                      {" · "}
+                      {reduction > 0 ? (
+                        <span className="font-bold text-emerald-300">
+                          {reduction}% smaller
+                        </span>
+                      ) : (
+                        <span>Optimized file</span>
+                      )}
+                    </div>
                   </div>
-                </div>
-              ) : (
-                <Image
-                  src={selectedFile.url}
-                  alt={`Preview of ${selectedFile.file.name}`}
-                  width={selectedFile.width}
-                  height={selectedFile.height}
-                  unoptimized
-                  className="max-h-[360px] w-auto max-w-full rounded-lg object-contain shadow-sm"
-                />
-              )}
+                ) : (
+                  <Image
+                    src={selectedFile.url}
+                    alt={`Preview of ${selectedFile.file.name}`}
+                    width={selectedFile.width}
+                    height={selectedFile.height}
+                    unoptimized
+                    className="max-h-[360px] w-auto max-w-full rounded-xl object-contain shadow-[0_24px_60px_-24px_rgba(0,0,0,0.9)]"
+                  />
+                )}
+              </div>
 
               {(isProcessing || isLoading) && (
                 <div
-                  className="absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-3xl bg-white/85 backdrop-blur-sm"
+                  className="absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-3xl bg-[#07040f]/85 backdrop-blur-sm"
                   role="status"
                   aria-live="polite"
                 >
                   <Loader2
-                    className="size-8 animate-spin text-accent"
+                    className="size-8 animate-spin text-violet-300"
                     aria-hidden="true"
                   />
-                  <p className="text-sm font-medium text-gray-700">
+                  <p className="text-sm font-medium text-white/80">
                     {isLoading ? "Reading image…" : "Compressing image locally…"}
                   </p>
                 </div>
               )}
 
               {output ? (
-                <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700">
+                <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-3 py-1 text-xs font-medium text-emerald-300 backdrop-blur">
                   <CheckCircle2 className="size-3.5" aria-hidden="true" />
-                  Compressed Result Ready
+                  Compressed result ready
                 </span>
-              ) : null}
+              ) : (
+                <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-black/30 px-3 py-1 text-[11px] font-medium text-white/60 backdrop-blur">
+                  <span
+                    aria-hidden="true"
+                    className="size-1.5 rounded-full bg-violet-400"
+                  />
+                  Live preview
+                </span>
+              )}
             </div>
 
-            {/* Right Column: Compressor Controls + More Tools */}
+            {/* Controls + more tools */}
             <div className="flex flex-col gap-4">
-              {/* Compressor Controls Card */}
-              <div className="flex flex-col gap-4 rounded-2xl border border-gray-900/5 bg-white p-5 shadow-lg shadow-gray-900/5">
-                <div className="flex items-center justify-between border-b border-gray-900/5 pb-3">
+              <div className="flex flex-col gap-4 rounded-3xl border border-white/[0.08] bg-[linear-gradient(155deg,rgba(255,255,255,0.05),rgba(255,255,255,0.015))] p-5 shadow-[0_30px_70px_-40px_rgba(0,0,0,0.9)] backdrop-blur-xl">
+                <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
                   <div className="flex items-center gap-2">
-                    <Minimize2 className="size-4 text-accent" aria-hidden="true" />
-                    <span className="text-sm font-semibold text-gray-900">
-                      Compressor Controls
+                    <Minimize2
+                      className="size-4 text-violet-300"
+                      aria-hidden="true"
+                    />
+                    <span className="text-xs font-semibold tracking-[0.14em] text-white/70 uppercase">
+                      Compressor
                     </span>
                   </div>
-                  <span className="text-xs font-semibold text-gray-500">
-                    {quality}% Quality
+                  <span className="rounded-full border border-white/10 bg-white/[0.05] px-2.5 py-1 text-[11px] font-semibold text-white/70 tabular-nums">
+                    {quality}%
                   </span>
                 </div>
 
                 <div>
                   <label
                     htmlFor="hero-quality-slider"
-                    className="mb-1.5 block text-xs font-medium text-gray-700"
+                    className="mb-2 block text-xs font-medium text-white/75"
                   >
                     Compression quality
                   </label>
-                  <div className="flex items-center gap-3">
-                    <input
-                      id="hero-quality-slider"
-                      type="range"
-                      min={10}
-                      max={100}
-                      value={quality}
-                      disabled={
-                        isProcessing || selectedFile.file.type === "image/png"
-                      }
-                      onChange={(e) => setQuality(Number(e.target.value))}
-                      aria-label={`Quality: ${quality}%`}
-                      className="h-2 w-full cursor-pointer appearance-none rounded-full bg-gray-200 accent-[var(--color-accent)] disabled:cursor-not-allowed disabled:opacity-50"
-                    />
-                    <span className="w-12 shrink-0 rounded-lg bg-accent-soft px-2 py-1 text-center text-xs font-semibold text-accent tabular-nums">
-                      {quality}%
-                    </span>
-                  </div>
+                  <input
+                    id="hero-quality-slider"
+                    type="range"
+                    min={10}
+                    max={100}
+                    value={quality}
+                    disabled={
+                      isProcessing || selectedFile.file.type === "image/png"
+                    }
+                    onChange={(e) => setQuality(Number(e.target.value))}
+                    aria-label={`Quality: ${quality}%`}
+                    className="w-full disabled:cursor-not-allowed disabled:opacity-50"
+                  />
                   {selectedFile.file.type === "image/png" ? (
-                    <p className="mt-1.5 text-xs text-amber-700">
-                      PNG is a lossless format. For aggressive size cuts, convert
-                      to JPG or WebP using the tools below.
+                    <p className="mt-2 text-[11px] leading-relaxed text-amber-200/80">
+                      PNG is lossless, so quality does not apply. Convert to JPG
+                      or WebP for bigger savings.
                     </p>
                   ) : (
-                    <p className="mt-1.5 text-xs text-gray-500">
-                      Lower quality reduces file size; 75-85% is recommended.
+                    <p className="mt-2 text-[11px] leading-relaxed text-faint">
+                      Lower quality reduces file size. 75–85% is the sweet spot.
                     </p>
                   )}
                 </div>
@@ -427,7 +439,7 @@ export function UploadArea() {
                   type="button"
                   onClick={handleCompress}
                   disabled={isProcessing || isLoading}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-accent to-violet px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-accent/25 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-accent/30 disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-accent to-violet px-5 py-3 text-sm font-semibold text-white shadow-[0_14px_34px_-12px_rgba(124,92,255,0.9)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_20px_44px_-14px_rgba(124,92,255,1)] disabled:translate-y-0 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {isProcessing ? (
                     <Loader2 className="size-4 animate-spin" aria-hidden="true" />
@@ -441,7 +453,7 @@ export function UploadArea() {
                   <button
                     type="button"
                     onClick={() => downloadBlob(output.blob, output.name)}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-600/20 transition-all duration-200 hover:-translate-y-0.5 hover:bg-emerald-700"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 px-5 py-3 text-sm font-semibold text-[#04140d] shadow-[0_14px_34px_-12px_rgba(16,185,129,0.8)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_20px_44px_-14px_rgba(16,185,129,0.9)]"
                   >
                     <Download className="size-4" aria-hidden="true" />
                     Download compressed image
@@ -451,7 +463,7 @@ export function UploadArea() {
                 {error ? (
                   <p
                     role="alert"
-                    className="flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 px-3.5 py-2 text-xs text-red-700"
+                    className="flex items-start gap-2 rounded-xl border border-rose-400/25 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-200"
                   >
                     <AlertCircle
                       className="mt-0.5 size-3.5 shrink-0"
@@ -462,15 +474,15 @@ export function UploadArea() {
                 ) : null}
               </div>
 
-              {/* More Tools Panel on the Right */}
-              <div className="rounded-2xl border border-gray-900/5 bg-white p-4 shadow-lg shadow-gray-900/5">
+              {/* More tools */}
+              <div className="rounded-3xl border border-white/[0.08] bg-white/[0.025] p-4">
                 <div className="mb-3 flex items-center justify-between">
-                  <h3 className="text-xs font-bold tracking-wider text-gray-900 uppercase">
-                    More Tools
+                  <h3 className="text-[10px] font-bold tracking-[0.16em] text-white/45 uppercase">
+                    More tools
                   </h3>
                   <Link
                     href="/all-tools"
-                    className="text-xs font-semibold text-accent hover:underline"
+                    className="text-[11px] font-semibold text-violet-200 transition-colors hover:text-white"
                   >
                     View all 8 →
                   </Link>
@@ -482,23 +494,28 @@ export function UploadArea() {
                       <Link
                         key={t.name}
                         href={t.href}
-                        className="group flex items-center justify-between rounded-xl border border-gray-900/5 bg-surface/80 p-2.5 transition-all hover:border-accent/30 hover:bg-accent-soft/60"
+                        className="group flex items-center justify-between gap-2 rounded-xl border border-white/[0.07] bg-white/[0.02] p-2.5 transition-all hover:border-white/20 hover:bg-white/[0.05]"
                       >
-                        <div className="flex items-center gap-2.5">
-                          <span className="flex size-8 items-center justify-center rounded-lg bg-white text-accent shadow-sm ring-1 ring-gray-900/5 transition-colors group-hover:bg-gradient-to-br group-hover:from-accent group-hover:to-violet group-hover:text-white">
+                        <div className="flex min-w-0 items-center gap-2.5">
+                          <span
+                            className="flex size-8 shrink-0 items-center justify-center rounded-lg text-white ring-1 ring-white/15"
+                            style={{
+                              backgroundImage: `linear-gradient(135deg, ${t.from}, ${t.to})`,
+                            }}
+                          >
                             <Icon className="size-4" aria-hidden="true" />
                           </span>
-                          <div className="text-left">
-                            <p className="text-xs font-semibold text-gray-900 group-hover:text-accent transition-colors">
+                          <div className="min-w-0 text-left">
+                            <p className="truncate text-xs font-semibold text-white/85 transition-colors group-hover:text-white">
                               {t.name}
                             </p>
-                            <p className="text-[11px] text-gray-500">
+                            <p className="truncate text-[10px] text-faint">
                               {t.desc}
                             </p>
                           </div>
                         </div>
                         <ArrowRight
-                          className="size-3.5 text-gray-400 group-hover:text-accent transition-colors"
+                          className="size-3.5 shrink-0 text-white/25 transition-all group-hover:translate-x-0.5 group-hover:text-violet-200"
                           aria-hidden="true"
                         />
                       </Link>
@@ -510,7 +527,7 @@ export function UploadArea() {
           </div>
         </div>
       ) : (
-        /* Empty / Idle State: Clean dropzone */
+        /* Idle dropzone */
         <div
           role="button"
           tabIndex={0}
@@ -526,37 +543,45 @@ export function UploadArea() {
           aria-label="Drag and drop an image here or browse files to compress"
           aria-busy={isLoading}
           className={cn(
-            "group relative flex cursor-pointer flex-col items-center overflow-hidden rounded-3xl border-2 border-dashed bg-gradient-to-b from-white to-accent-soft/50 px-6 py-12 text-center transition-all duration-300 outline-none sm:py-16",
+            "group relative flex cursor-pointer flex-col items-center overflow-hidden rounded-2xl border border-dashed px-6 py-10 text-center transition-all duration-300 outline-none sm:py-12",
             dragActive
-              ? "scale-[1.01] border-accent bg-accent-soft"
-              : "border-accent/25 hover:border-accent/60 hover:shadow-lg hover:shadow-accent/5 focus-visible:border-accent focus-visible:ring-4 focus-visible:ring-accent/15"
+              ? "scale-[1.005] border-violet-400/70 bg-violet-500/[0.08]"
+              : "border-white/15 bg-white/[0.02] hover:border-violet-400/50 hover:bg-white/[0.04]"
           )}
         >
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-1/4 top-0 h-32 rounded-full bg-violet-500/15 blur-[60px] transition-opacity duration-300 group-hover:opacity-100"
+          />
+
           {isLoading ? (
-            <div className="flex flex-col items-center">
-              <span className="flex size-16 items-center justify-center rounded-2xl bg-gradient-to-br from-accent to-violet text-white shadow-xl shadow-accent/30">
+            <div className="relative flex flex-col items-center">
+              <span className="flex size-16 items-center justify-center rounded-2xl bg-gradient-to-br from-accent to-violet text-white shadow-[0_20px_50px_-16px_rgba(124,92,255,0.9)] ring-1 ring-white/20">
                 <Loader2 className="size-7 animate-spin" aria-hidden="true" />
               </span>
-              <p className="mt-5 text-xl font-semibold text-ink">
+              <p className="mt-5 text-lg font-semibold text-white sm:text-xl">
                 Loading image…
               </p>
-              <p className="mt-1 text-sm text-gray-500">
+              <p className="mt-1 text-sm text-faint">
                 Reading your file locally
               </p>
             </div>
           ) : (
-            <div className="flex flex-col items-center">
-              <span className="flex size-16 items-center justify-center rounded-2xl bg-gradient-to-br from-accent to-violet text-white shadow-xl shadow-accent/30 motion-safe:animate-float-soft">
+            <div className="relative flex flex-col items-center">
+              <span className="flex size-16 items-center justify-center rounded-2xl bg-gradient-to-br from-accent to-violet text-white shadow-[0_20px_50px_-16px_rgba(124,92,255,0.9)] ring-1 ring-white/20 animate-float-soft">
                 <Upload className="size-7" aria-hidden="true" />
               </span>
-              <p className="mt-5 text-xl font-semibold text-ink">
-                Drag &amp; drop an image to compress
+              <p className="mt-5 text-lg font-semibold text-white sm:text-xl">
+                Drag &amp; drop your image here
               </p>
-              <p className="mt-1 text-sm text-gray-500">or</p>
-              <span className="mt-5 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-accent to-violet px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-accent/25 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:shadow-xl group-hover:shadow-accent/30">
+              <p className="mt-1 text-sm text-faint">or choose a file below</p>
+              <span className="mt-5 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-accent to-violet px-5 py-3 text-sm font-semibold text-white shadow-[0_14px_34px_-12px_rgba(124,92,255,0.9)] transition-all duration-200 group-hover:-translate-y-0.5 group-hover:shadow-[0_20px_44px_-14px_rgba(124,92,255,1)]">
                 <Upload className="size-4" aria-hidden="true" />
-                Browse files
+                Choose file
               </span>
+              <p className="mt-4 text-[11px] text-faint">
+                Supports {siteConfig.formats.join(", ")} · Max size 30 MB
+              </p>
             </div>
           )}
         </div>
@@ -575,21 +600,28 @@ export function UploadArea() {
       />
 
       {/* Supported formats */}
-      <ul className="mt-5 flex flex-wrap items-center justify-center gap-2">
+      <ul className="mt-4 flex flex-wrap items-center justify-center gap-2">
         {siteConfig.formats.map((format) => (
           <li
             key={format}
-            className="rounded-full border border-gray-900/5 bg-white px-3 py-1 text-xs font-semibold tracking-wide text-gray-500"
+            className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[10px] font-semibold tracking-[0.12em] text-white/50 uppercase"
           >
             {format}
           </li>
         ))}
+        <li className="inline-flex items-center gap-1.5 px-2 text-[10px] text-faint">
+          <span
+            aria-hidden="true"
+            className="size-1.5 rounded-full bg-emerald-400"
+          />
+          Processed on your device
+        </li>
       </ul>
 
       {error && !selectedFile ? (
         <p
           role="alert"
-          className="mt-3 flex items-center justify-center gap-2 rounded-lg border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-700"
+          className="mx-auto mt-3 flex max-w-xl items-center justify-center gap-2 rounded-xl border border-rose-400/25 bg-rose-500/10 px-4 py-2.5 text-sm text-rose-200"
         >
           <AlertCircle className="size-4 shrink-0" aria-hidden="true" />
           {error}

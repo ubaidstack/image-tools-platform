@@ -1,9 +1,9 @@
 /**
  * Central site/brand configuration.
  *
- * The brand name has not been finalized — to rebrand the site later,
- * change `name`, `shortName` and `tagline` here. Every component reads
- * from this file, so no other code needs to change.
+ * To rebrand the site later, change `name`, `shortName` and `tagline`
+ * here. Every component reads from this file, so no other code changes
+ * are required.
  */
 export const siteConfig = {
   /** Brand name shown in the logo, metadata and footer. */
@@ -38,9 +38,9 @@ export type NavLink = {
 
 export const navLinks: NavLink[] = [
   { label: "Home", href: "/" },
-  { label: "All Tools", href: "/all-tools" },
-  { label: "WebP Converter", href: "/tools/webp-converter" },
-  { label: "Image Compressor", href: "/tools/image-compressor" },
+  { label: "Tools", href: "/all-tools" },
+  { label: "Features", href: "/#features" },
+  { label: "FAQ", href: "/#faq" },
   { label: "About", href: "/about" },
 ];
 
@@ -54,8 +54,18 @@ export const footerLinkGroups: FooterLinkGroup[] = [
     heading: "Product",
     links: [
       { label: "All Tools", href: "/all-tools" },
-      { label: "WebP Converter", href: "/tools/webp-converter" },
       { label: "Image Compressor", href: "/tools/image-compressor" },
+      { label: "Image Resizer", href: "/tools/image-resizer" },
+      { label: "WebP Converter", href: "/tools/webp-converter" },
+    ],
+  },
+  {
+    heading: "Image Tools",
+    links: [
+      { label: "Image Cropper", href: "/tools/image-cropper" },
+      { label: "JPG to PNG", href: "/tools/jpg-to-png" },
+      { label: "PNG to JPG", href: "/tools/png-to-jpg" },
+      { label: "Image to KB", href: "/tools/image-to-kb" },
     ],
   },
   {
@@ -63,6 +73,8 @@ export const footerLinkGroups: FooterLinkGroup[] = [
     links: [
       { label: "About", href: "/about" },
       { label: "Contact", href: "/contact" },
+      { label: "Features", href: "/#features" },
+      { label: "FAQ", href: "/#faq" },
     ],
   },
   {

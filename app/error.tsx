@@ -22,36 +22,40 @@ export default function ErrorPage({ error, retry }: ErrorPageProps) {
       : undefined;
 
   return (
-    <Container className="flex flex-1 flex-col items-center justify-center py-24 text-center">
-      <span className="flex size-14 items-center justify-center rounded-full bg-red-50 text-red-600">
-        <AlertTriangle className="size-6" aria-hidden="true" />
+    <Container className="relative flex flex-1 flex-col items-center justify-center py-24 text-center">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 left-1/2 size-[24rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-rose-500/10 blur-[110px]"
+      />
+      <span className="relative flex size-16 items-center justify-center rounded-2xl border border-rose-400/25 bg-rose-500/10 text-rose-300 shadow-[0_20px_50px_-20px_rgba(244,63,94,0.7)]">
+        <AlertTriangle className="size-7" aria-hidden="true" />
       </span>
-      <h1 className="mt-6 text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl">
+      <h1 className="relative mt-6 text-3xl font-semibold tracking-[-0.03em] text-white sm:text-4xl">
         Something went wrong
       </h1>
-      <p className="mt-3 max-w-md text-base leading-relaxed text-gray-600">
+      <p className="relative mt-3 max-w-md text-base leading-relaxed text-muted">
         An unexpected error stopped this page from loading. Try again, or head
         back to the homepage if the problem continues.
       </p>
-      <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+      <div className="relative mt-8 flex flex-wrap items-center justify-center gap-3">
         <button
           type="button"
           onClick={() => retry()}
-          className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-accent-strong"
+          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-accent to-violet px-5 py-2.5 text-sm font-semibold text-white shadow-[0_14px_34px_-12px_rgba(124,92,255,0.9)] transition-all duration-200 hover:-translate-y-0.5"
         >
           <RotateCcw className="size-4" aria-hidden="true" />
           Try again
         </button>
         <Link
           href="/"
-          className="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-5 py-2.5 text-sm font-medium text-gray-700 shadow-sm transition-colors hover:border-gray-400"
+          className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-5 py-2.5 text-sm font-medium text-white/70 transition-colors hover:border-white/25 hover:text-white"
         >
           <Home className="size-4" aria-hidden="true" />
           Back to home
         </Link>
       </div>
       {digest ? (
-        <p className="mt-6 text-xs text-gray-400">Reference: {digest}</p>
+        <p className="relative mt-6 text-xs text-faint">Reference: {digest}</p>
       ) : null}
     </Container>
   );

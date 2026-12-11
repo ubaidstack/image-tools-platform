@@ -167,24 +167,24 @@ export function ImageToKbTool() {
       const meta = (
         <>
           {achieved ? (
-            <span className="font-medium text-green-700">
+            <span className="font-medium text-emerald-300">
               Target achieved — {actualLabel} (target: {targetLabel})
             </span>
           ) : (
-            <span className="font-medium text-amber-700">
+            <span className="font-medium text-amber-300">
               Target not fully reached — smallest possible result is{" "}
-              <strong className="text-gray-900">{actualLabel}</strong> vs target{" "}
+              <strong className="text-white">{actualLabel}</strong> vs target{" "}
               {targetLabel}
             </span>
           )}
           {result.width !== image.width || result.height !== image.height ? (
-            <span className="block text-gray-500">
+            <span className="block text-faint">
               Image was scaled down to {result.width} × {result.height} px to
               get closer to the target.
             </span>
           ) : null}
           {fitted.limited ? (
-            <span className="block text-gray-500">
+            <span className="block text-faint">
               The source was first scaled to {fitted.width} × {fitted.height} px
               to stay within browser canvas limits.
             </span>
