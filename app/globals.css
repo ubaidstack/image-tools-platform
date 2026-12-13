@@ -93,6 +93,21 @@
   animation: spin-slow 28s linear infinite;
 }
 
+/*
+  Touch devices do not have a pointer to track, so the interactive cards
+  gently float instead. The class is inert for mouse and trackpad users.
+*/
+@media (hover: none) and (pointer: coarse) {
+  .tilt-float {
+    animation: float-soft 6.5s ease-in-out infinite;
+  }
+
+  .tilt-float-slow {
+    animation: float-soft 8.5s ease-in-out infinite;
+    animation-delay: 1.1s;
+  }
+}
+
 /* ------------------------------------------------------------------ */
 /* Surfaces and decorative backgrounds                                 */
 /* ------------------------------------------------------------------ */
@@ -265,7 +280,9 @@
   .animate-float-drift,
   .animate-float-slow,
   .animate-pulse-glow,
-  .animate-spin-slow {
+  .animate-spin-slow,
+  .tilt-float,
+  .tilt-float-slow {
     animation: none;
   }
 }

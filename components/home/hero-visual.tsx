@@ -7,10 +7,35 @@ import {
   Zap,
 } from "lucide-react";
 import { PhotoScene } from "@/components/illustrations/photo-scene";
+import { ImageSlot } from "@/components/media/image-slot";
+import {
+  Tilt3D,
+  type TiltLayerConfig,
+} from "@/components/motion/tilt-scene";
+
+const heroTiltLayers = [
+  {
+    maxRotateX: 8,
+    maxRotateY: 11,
+    maxTranslateX: 12,
+    maxTranslateY: 9,
+    hoverScale: 1.015,
+    hoverTranslateZ: 18,
+  },
+  {
+    maxRotateX: 3,
+    maxRotateY: 4,
+    maxTranslateX: -9,
+    maxTranslateY: -7,
+    hoverScale: 1.02,
+    hoverTranslateZ: -8,
+  },
+] as const satisfies readonly TiltLayerConfig[];
 
 /**
  * Hero artwork: a floating photo card, gradient orbit, tool chips and a
- * hand-written quality note. Entirely presentational.
+ * hand-written quality note. The photo card is a spring-driven 3D surface
+ * that follows the pointer, with a counter-moving glow for depth.
  */
 export function HeroVisual() {
   return (
@@ -61,41 +86,55 @@ export function HeroVisual() {
         />
       </svg>
 
-      {/* Main photo card */}
-      <div className="relative z-10 mx-auto w-[84%] rotate-[-5deg] sm:w-[80%]">
-        <div className="rounded-[2rem] border border-white/25 bg-white/[0.09] p-2 shadow-[0_60px_120px_-40px_rgba(124,92,255,0.75)] backdrop-blur-xl">
-          <div className="overflow-hidden rounded-[1.55rem] border border-white/10 bg-[#0a0616]">
-            <div className="relative aspect-[4/3]">
-              <PhotoScene
-                idPrefix="hero"
-                className="absolute inset-0 h-full w-full"
-              />
-              <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/35 px-2.5 py-1 text-[10px] font-medium text-white/80 backdrop-blur">
-                <span
-                  aria-hidden="true"
-                  className="size-1.5 rounded-full bg-emerald-400"
+      {/* Main photo card — interactive 3D surface */}
+      <Tilt3D
+        className="relative z-10 mx-auto w-[84%] sm:w-[80%]"
+        layers={heroTiltLayers}
+        perspective={1300}
+        glowClassName="-inset-6 rounded-[3rem] bg-[radial-gradient(circle_at_32%_22%,rgba(139,92,246,0.5),rgba(96,165,250,0.18)_48%,transparent_72%)] blur-2xl"
+        floatOnTouch
+      >
+        <div className="rotate-[-5deg]">
+          <div className="rounded-[2rem] border border-white/25 bg-white/[0.09] p-2 shadow-[0_60px_120px_-40px_rgba(124,92,255,0.75)] backdrop-blur-xl">
+            <div className="overflow-hidden rounded-[1.55rem] border border-white/10 bg-[#0a0616]">
+              <div className="relative aspect-[4/3]">
+                <ImageSlot
+                  src="/images/fixshrink/hero-visual.png"
+                  alt="Mountain lake photo preview"
+                  sizes="(min-width: 1024px) 34rem, 84vw"
+                  loading="eager"
+                  fetchPriority="high"
+                  fallback={
+                    <PhotoScene idPrefix="hero" className="h-full w-full" />
+                  }
                 />
-                Optimized preview
-              </span>
-            </div>
-            <div className="flex items-center justify-between gap-3 border-t border-white/[0.08] bg-[#0a0616] px-3 py-3 sm:px-4">
-              <div className="min-w-0">
-                <p className="truncate text-[9px] font-medium tracking-[0.2em] text-white/35 uppercase">
-                  mountain-lake.jpg
-                </p>
-                <p className="mt-1 text-xs font-semibold text-white sm:text-sm">
-                  2.4 MB <span className="text-white/30">→</span>{" "}
-                  <span className="text-emerald-300">420 KB</span>
-                </p>
+                <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/35 px-2.5 py-1 text-[10px] font-medium text-white/80 backdrop-blur">
+                  <span
+                    aria-hidden="true"
+                    className="size-1.5 rounded-full bg-emerald-400"
+                  />
+                  Optimized preview
+                </span>
               </div>
-              <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-2.5 py-1 text-[10px] font-bold text-emerald-300">
-                <TrendingDown className="size-3" aria-hidden="true" />
-                82%
-              </span>
+              <div className="flex items-center justify-between gap-3 border-t border-white/[0.08] bg-[#0a0616] px-3 py-3 sm:px-4">
+                <div className="min-w-0">
+                  <p className="truncate text-[9px] font-medium tracking-[0.2em] text-white/35 uppercase">
+                    mountain-lake.jpg
+                  </p>
+                  <p className="mt-1 text-xs font-semibold text-white sm:text-sm">
+                    2.4 MB <span className="text-white/30">→</span>{" "}
+                    <span className="text-emerald-300">420 KB</span>
+                  </p>
+                </div>
+                <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-2.5 py-1 text-[10px] font-bold text-emerald-300">
+                  <TrendingDown className="size-3" aria-hidden="true" />
+                  82%
+                </span>
+              </div>
             </div>
           </div>
         </div>
-      </div>
+      </Tilt3D>
 
       {/* Floating tool chip — top left */}
       <div className="absolute top-4 -left-1 z-20 animate-float-soft sm:top-8 sm:left-0">

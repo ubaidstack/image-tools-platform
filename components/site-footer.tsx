@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUp, Code2, Mail } from "lucide-react";
+import { ArrowUp, Mail } from "lucide-react";
 import { LogoMark } from "@/components/brand/logo-mark";
 import { footerLinkGroups, siteConfig } from "@/config/site";
 import { cacheLife } from "next/cache";
@@ -12,11 +12,6 @@ async function getCopyrightYear(): Promise<number> {
 }
 
 const socialLinks = [
-  {
-    label: "GitHub repository",
-    href: "https://github.com/ubaidstack/image-tools-platform",
-    icon: Code2,
-  },
   { label: "Contact us", href: "/contact", icon: Mail },
 ];
 
